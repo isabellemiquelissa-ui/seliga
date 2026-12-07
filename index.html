@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Mim - Identificação e raízes</title>
+  <!-- Importando fontes parecidas com as do design no Canva -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="slide-container" id="slide">
+    <!-- Recortes decorativos de fundo -->
+    <div class="paper-cutout cutout-top-left"></div>
+    <div class="paper-cutout cutout-bottom-right"></div>
+
+    <!-- Conteúdo principal -->
+    <section class="content-box">
+      <h1 class="title">Identificação e raízes</h1>
+      
+      <p class="story-text">
+        Meu nome é Isabelle Miquelissa, tenho dezesseis anos e estudo no segundo ano do Ensino Médio. Nasci na cidade de São José dos Pinhais, lugar que sempre carregarei com carinho. Hoje, moro no bairro Cruzeiro, também aqui em SJP, e vivo com a minha mãe e o meu padrasto, que fazem parte do meu dia a dia. Quando penso na minha infância, uma lembrança vem com muita força e ternura: brincar de pipa com todo mundo da vila. Saíamos todos para a rua, sem preocupação, corríamos sob o céu aberto e ríamos à toa. Competíamos de um jeito leve, só para ver qual pipa subia mais alto e dançava melhor com o vento. Não precisávamos de muito para ser felizes: apenas amigos, um espaço livre e aquela alegria simples que o momento nos trazia. Esses instantes, tão pequenos e ao mesmo tempo tão grandes, ficaram guardados para sempre no meu coração. São memórias que aquecem a alma e me lembram que a felicidade mora nas coisas mais simples da vida.
+      </p>
+    </section>
+
+    <!-- Ilustração vetorial da pipa (SVG) -->
+    <div class="kite-wrapper" id="kite" title="Clique para dar impulso ao vento!">
+      <svg viewBox="0 0 220 340" width="220" height="340" xmlns="http://w3.org">
+        <!-- Linha da pipa -->
+        <path d="M 110 155 Q 105 220, 118 280 T 105 335" fill="none" stroke="#1e2433" stroke-width="2" stroke-linecap="round"/>
+        
+        <!-- Lacinhos da rabiola -->
+        <polygon points="103,205 113,210 103,215" fill="#7c5dfa" stroke="#1e2433" stroke-width="1.5"/>
+        <polygon points="123,205 113,210 123,215" fill="#7c5dfa" stroke="#1e2433" stroke-width="1.5"/>
+
+        <polygon points="106,245 116,250 106,255" fill="#7c5dfa" stroke="#1e2433" stroke-width="1.5"/>
+        <polygon points="126,245 116,250 126,255" fill="#7c5dfa" stroke="#1e2433" stroke-width="1.5"/>
+
+        <polygon points="102,285 112,290 102,295" fill="#7c5dfa" stroke="#1e2433" stroke-width="1.5"/>
+        <polygon points="122,285 112,290 122,295" fill="#7c5dfa" stroke="#1e2433" stroke-width="1.5"/>
+
+        <!-- Corpo da pipa (4 quadrantes) -->
+        <g transform="rotate(8 110 90)">
+          <!-- Quadrante superior esquerdo -->
+          <polygon points="110,15 55,80 110,80" fill="#63d2ff" stroke="#1e2433" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Quadrante superior direito -->
+          <polygon points="110,15 165,80 110,80" fill="#f78fb3" stroke="#1e2433" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Quadrante inferior esquerdo -->
+          <polygon points="55,80 110,155 110,80" fill="#f78fb3" stroke="#1e2433" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Quadrante inferior direito -->
+          <polygon points="165,80 110,155 110,80" fill="#63d2ff" stroke="#1e2433" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Barra discreta de controle de apresentação -->
+    <div class="controls">
+      <button id="btn-theme" title="Alternar destaque de leitura">Modo Leitura</button>
+      <span class="page-indicator">Página 2 / 6</span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

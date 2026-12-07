@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #18191b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Lora', Georgia, serif;
+  padding: 20px;
+}
+
+/* Proporção 16:9 do slide do Canva com padrão xadrez rosa (gingham) */
+.slide-container {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  aspect-ratio: 16 / 9;
+  background-color: #f9d8dc;
+  background-image: 
+    linear-gradient(90deg, rgba(235, 165, 175, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(235, 165, 175, 0.35) 50%, transparent 50%);
+  background-size: 90px 90px;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 80px;
+  transition: background-color 0.4s ease;
+}
+
+/* Formas orgânicas de recorte de papel nos cantos */
+.paper-cutout {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cutout-top-left {
+  top: -60px;
+  left: -60px;
+  width: 340px;
+  height: 300px;
+  background-color: #f5ebe6;
+  border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+  opacity: 0.92;
+}
+
+.cutout-bottom-right {
+  bottom: -80px;
+  right: -70px;
+  width: 480px;
+  height: 360px;
+  background-color: #f2b5c0;
+  border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%;
+  opacity: 0.75;
+}
+
+/* Área central de texto */
+.content-box {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  text-align: center;
+  margin-right: 40px;
+}
+
+.title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  color: #1f2433;
+  font-weight: 400;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+
+.story-text {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.45vw, 1.24rem);
+  line-height: 1.52;
+  color: #202534;
+  text-align: center;
+  transition: background-color 0.3s ease, padding 0.3s ease;
+}
+
+/* Modo leitura opcional */
+.story-text.reading-mode {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 20px 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Pipa flutuante à direita */
+.kite-wrapper {
+  position: absolute;
+  right: 7%;
+  top: 23%;
+  width: 18%;
+  max-width: 210px;
+  z-index: 3;
+  cursor: pointer;
+  animation: floatKite 4.5s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.kite-wrapper svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.12));
+}
+
+/* Animação suave de vento */
+@keyframes floatKite {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.kite-gust {
+  animation: windGust 1s ease-out !important;
+}
+
+@keyframes windGust {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: translateY(-25px) translateX(12px) rotate(12deg); }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+/* Controles discretos no rodapé */
+.controls {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 4;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.controls:hover {
+  opacity: 1;
+}
+
+#btn-theme {
+  background-color: #1f2433;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: sans-serif;
+}
+
+#btn-theme:hover {
+  background-color: #38415c;
+}
+
+.page-indicator {
+  font-family: sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2433;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 850px) {
+  .slide-container {
+    aspect-ratio: auto;
+    padding: 40px 24px 70px;
+  }
+  .content-box {
+    margin-right: 0;
+  }
+  .kite-wrapper {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 130px;
+    margin-top: 20px;
+  }
+}
+
